@@ -1,5 +1,7 @@
 # RetailX | Team workspace
 
+The October pipeline processed 384,160 source records locally and generated ten reports using SQLite. Native Spark verified all 20,000 customer activity events. [Spark verification](docs/wp5/spark.json). Native Oracle execution and live AWS deployment are pending.
+
 **[WP4 SQL analytics and tuning](docs/wp4/README.md)** · **[WP5 Python and Spark checks](docs/wp5/README.md)**
 
 **[WP2 Oracle setup and offline checks](docs/wp2/README.md)**
