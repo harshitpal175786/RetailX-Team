@@ -1,3 +1,5 @@
+> This is the initial event timetable. For the local-first plan use [Phase 3](phase3.md). All live AWS actions move to Phase 4 or later.
+
 # Team checklist
 
 M1 tracks progress here or in the private team board. Each owner records the test outcome in their pull request.

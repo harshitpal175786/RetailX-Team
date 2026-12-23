@@ -2,7 +2,7 @@
 
 **Goal for the first integration meeting** — Load the nine files in `tests/sample/` twice. The second run must add zero facts. Both runs should show two sales totaling 280.00, one activity event and a net stock change of +7.
 
-The starter includes a file checker, fixture tests and a connection check. **The filenames under step 3 are proposed deliverables to create.** The end-to-end loader, Oracle scripts and cloud workflow are still to be built.
+The following is the original role plan. Use the [current Phase 3 guide](phase3.md) for executable commands and environment setup. Defer all S3, IAM and cloud deployment steps to Phase 4.
 
 ## 1. Open the same project on five computers
 
@@ -31,7 +31,7 @@ python3 shared/check_inputs.py oracle/raw/source
 python3 -m unittest discover -s tests -v
 ```
 
-Compare the commit ID across computers. Expect 38 matching files and four passing starter tests. Read [the shared contract](../shared/contract.md) and [pilot assertions](../tests/README.md). Agree on a name for each role below and use the same assignments through the demo.
+Compare the commit ID across computers. Expect 38 matching files and ten passing tests after installing dependencies. Read [the shared contract](../shared/contract.md) and [pilot assertions](../tests/README.md). Agree on a name for each role below and use the same assignments through the demo.
 
 ## 2. Divide the first 20 minutes
 

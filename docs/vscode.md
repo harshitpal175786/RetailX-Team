@@ -50,4 +50,4 @@ The check reads one byte without printing the content and executes one SELECT. E
 
 ## 4. Integrate the pilot
 
-M1 and M2 implement the S3-to-RAW loader before the first insert. M3 uses Glue for JSONL. M4 runs warehouse SQL against accepted rows. M5 automates the cloud steps. Use [the pilot expectations](../tests/README.md) before the real batch. The Glue-to-Oracle JDBC route is optional and is independent of the Python connection test.
+Use the [local runner](phase3.md) for Phase 3. Implement the S3 reader for Phase 4. M3 uses Glue for JSONL. M4 runs warehouse SQL against accepted rows. M5 automates the cloud steps. Use [the pilot expectations](../tests/README.md) before the real batch. The Glue-to-Oracle JDBC route is optional and is independent of the Python connection test.

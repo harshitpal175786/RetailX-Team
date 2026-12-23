@@ -1,0 +1,46 @@
+{
+  "StartAt": "CheckSales",
+  "States": {
+    "CheckSales": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::athena:startQueryExecution.sync",
+      "Parameters": {
+        "WorkGroup": "retailx",
+        "QueryString.$": "States.Format('SELECT count(*), coalesce(sum(net_amount),0) FROM retailx.sales_candidate WHERE batch_id = \\'{}\\'', $.batch_id)"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "States.Timeout"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2
+        }
+      ],
+      "ResultPath": "$.athena",
+      "Next": "CompareAndApprove"
+    },
+    "CompareAndApprove": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "retailx-release",
+        "Payload": {
+          "expected.$": "$",
+          "query_id.$": "$.athena.QueryExecution.QueryExecutionId"
+        }
+      },
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3
+        }
+      ],
+      "End": true
+    }
+  }
+}

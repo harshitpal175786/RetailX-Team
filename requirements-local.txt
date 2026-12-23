@@ -1,0 +1,4 @@
+-r python/ingestion/requirements.txt
+pandas>=2,<4
+pyarrow>=15
+# Install pyspark separately with Java 17 for --events spark.

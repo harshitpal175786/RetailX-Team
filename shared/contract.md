@@ -1,6 +1,6 @@
 # Shared interface v1
 
-M1 maintains this file. Agree on changes with the receiving member before merging. The names below are implementation targets. The starter includes no Oracle packages or cloud deployment.
+M1 maintains this file. Agree on changes with the receiving member before merging. The names below are implementation targets. The local implementation uses a single typed rx_stage table and rx_accepted view. Filter by dataset instead of separate STG tables. The SQL below describes logical interfaces.
 
 | From and to | Interface | Required information |
 |---|---|---|
@@ -17,5 +17,5 @@ M1 maintains this file. Agree on changes with the receiving member before mergin
 - Use sample_v1 in a disposable test schema and oct26_v1 for the original full batch. The integrated runner alone starts these loads. Retry the same identity on failure. Never mix a partial pilot with the full baseline.
 - Identify files by dataset and SHA-256 of unchanged bytes. Use 1-based record numbers after the CSV header and 1-based line numbers for JSONL. shared/source_files.json is an original-package fingerprint, not the daily manifest or incident validator.
 - Use India local time, a midnight product boundary on 16 October and decimal amounts. Validate row contents before comparing duplicates. Keep one identical valid copy in stable file and row order. Quarantine every competing valid row for a conflicting ID within the batch. Never overwrite an already committed fact.
-- M2 and M4 implement database procedures without internal commits. M1 invokes validation and the warehouse transaction in sequence. Keep raw loads and failure auditing durable. Roll back warehouse changes if reconciliation fails. M3 supplies the activity SQL as a separate file. M4 defines its place in the load order.
+- M2 and M4 implement database procedures without internal commits. M1 invokes validation and the warehouse transaction in sequence. The local runner rolls back the whole batch on failure. Preserve the originals and capture the structured failure log. M3 supplies the activity SQL as a separate file. M4 defines its place in the load order.
 - Log counts, identifiers and error codes only. Share synthetic samples through Git. Use private storage and individual authorized access for restricted data.

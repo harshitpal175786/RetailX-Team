@@ -1,6 +1,8 @@
 # RetailX | Team workspace
 
-Five people develop on separate computers. M1 runs the reviewed code against the shared integration environment. This repository follows the two workstreams in the supplied **RETAILX Project Flow**. It contains the project structure, interfaces, synthetic pilot and input checker. The pipeline components are still to be implemented.
+**[Phase 3 local setup and commands](docs/phase3.md)** · [Verified offline results](docs/evidence/phase3.md)
+
+The offline runner processes local CSV and JSONL files through staging, warehouse loading, reconciliation and ten reports. It runs without AWS. Oracle and PySpark modes need separate native verification. Use the instructions below for team ownership and the later cloud architecture.
 
 ## Run from VS Code
 
@@ -12,7 +14,7 @@ Open this repository as the workspace. Follow [S3 and Oracle setup](docs/vscode.
 
 1. Clone the team repository. Create a branch for your task, for example `git switch -c m3/flatten-events`.
 2. Read the [six timed phases](docs/phases.md), [data contract](shared/contract.md) and [sample expectations](tests/README.md). Start on the nine files in `tests/sample/` in a disposable environment.
-3. Run `python3 -m unittest discover -s tests` to check the starter. On Windows substitute `py -3` for `python3`. Run `python3 shared/check_inputs.py oracle/raw/source` to verify all 38 bundled challenge files.
+3. Install `requirements-local.txt` in your environment. Run `python3 -m unittest discover -s tests` to check the starter. On Windows substitute `py -3` for `python3`. Run `python3 shared/check_inputs.py oracle/raw/source` to verify all 38 bundled challenge files.
 4. Stage only your own changes, inspect `git diff --cached`, commit and run `git push -u origin HEAD`. Open a pull request and record the test result. Ask the receiving member to review it.
 5. After merge, return to a clean working tree. Run `git switch main` and `git pull --ff-only origin main`. Create a fresh branch for the next task.
 

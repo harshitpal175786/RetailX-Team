@@ -5,17 +5,69 @@
       "label": "RetailX - Check S3 and Oracle",
       "type": "process",
       "command": "${command:python.interpreterPath}",
-      "args": ["python/ingestion/check_connections.py"],
-      "options": {"cwd": "${workspaceFolder}"},
-      "presentation": {"reveal": "always", "focus": true},
+      "args": [
+        "python/ingestion/check_connections.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true
+      },
       "problemMatcher": []
     },
     {
       "label": "RetailX - Test starter",
       "type": "process",
       "command": "${command:python.interpreterPath}",
-      "args": ["-m", "unittest", "discover", "-s", "tests", "-v"],
-      "options": {"cwd": "${workspaceFolder}"},
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "RetailX - Offline pilot",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "python/runner/run.py",
+        "--folder",
+        "tests/sample",
+        "--work",
+        "work/local-pilot",
+        "--batch",
+        "sample_v1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "RetailX - Offline October",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "python/runner/run.py",
+        "--folder",
+        "oracle/raw/source",
+        "--work",
+        "work/full",
+        "--batch",
+        "oct26_v1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "problemMatcher": []
     }
   ]
