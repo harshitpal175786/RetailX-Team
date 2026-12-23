@@ -109,14 +109,14 @@ def install(db, oracle, wp2=False):
     db.commit()
 
 
-def run(folder, work, batch, events="arrow", oracle=False, init=False, wp2=False):
+def run(folder, work, batch, events="arrow", oracle=False, init=False, wp2=False, connection=None):
     if not re.fullmatch("[A-Za-z0-9_-]{1,64}", batch):
         raise ValueError("Use a short alphanumeric batch ID")
     folder, work = Path(folder).resolve(), Path(work).resolve()
     out = work / batch
     out.mkdir(parents=True, exist_ok=True)
     fresh = not oracle and not (work / "offline.db").exists()
-    db = connect(oracle, work)
+    db = connect(oracle, work) if connection is None else connection
     try:
         if fresh or (oracle and init):
             install(db, oracle, wp2)
@@ -206,7 +206,8 @@ def run(folder, work, batch, events="arrow", oracle=False, init=False, wp2=False
         log("failed", batch=batch, error=type(e).__name__)
         raise
     finally:
-        db.close()
+        if connection is None:
+            db.close()
 
 
 if __name__ == "__main__":

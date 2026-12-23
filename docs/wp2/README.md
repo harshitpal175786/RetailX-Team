@@ -9,6 +9,10 @@ The dedicated `--wp2` run stops after landing, typed staging, classification and
 | Other October sources | 83,660 | 83,660 | 83,660 | 83,660 | 0 | 0 |
 | Full October batch | 384,160 | 384,160 | 384,160 | 382,715 | 950 | 495 |
 
+## Mac launcher
+
+Open [Run-WP2-Oracle.command](../../Run-WP2-Oracle.command) from the repository after installing requirements-local.txt. Choose pilot, enter the service and dedicated empty test schema and type the password in the hidden terminal prompt. This creates database objects, loads the sample, replays it and checks the five evidence queries in one session. After a passing pilot, choose october in a separate empty schema. See work/wp2-native-pilot/sample_v1/native-evidence.json or work/wp2-native-october/oct26_v1/native-evidence.json for verified results.
+
 ## Native Oracle run in VS Code
 
 1. Open RetailX-Team. Select a Python environment with `python -m pip install -r requirements-local.txt`. Ask the database owner for a dedicated development schema with CREATE SESSION, TABLE, VIEW, PROCEDURE and TRIGGER privileges and sufficient tablespace quota. DDL commits implicitly. Avoid shared production schemas.
