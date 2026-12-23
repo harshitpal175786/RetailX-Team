@@ -1,0 +1,30 @@
+test_documentation_links (test_starter.StarterTests.test_documentation_links) ... ok
+test_event (test_starter.StarterTests.test_event) ... ok
+test_product_update_and_inventory (test_starter.StarterTests.test_product_update_and_inventory) ... ok
+test_sample_sales (test_starter.StarterTests.test_sample_sales) ... ok
+test_drift_and_bad_json (test_wp2_parser.WP2ParserTests.test_drift_and_bad_json) ... ok
+test_sales_duplicates_and_blank_customer_preserved (test_wp2_parser.WP2ParserTests.test_sales_duplicates_and_blank_customer_preserved) ... ok
+test_sample_files_match_schema (test_wp2_parser.WP2ParserTests.test_sample_files_match_schema) ... ok
+test_amount (test_wp5_rules.SalesPreviewTests.test_amount) ... ok
+test_channel (test_wp5_rules.SalesPreviewTests.test_channel) ... ok
+test_discount (test_wp5_rules.SalesPreviewTests.test_discount) ... ok
+test_identity (test_wp5_rules.SalesPreviewTests.test_identity) ... ok
+test_invalid_date (test_wp5_rules.SalesPreviewTests.test_invalid_date) ... ok
+test_numeric (test_wp5_rules.SalesPreviewTests.test_numeric) ... ok
+test_payment (test_wp5_rules.SalesPreviewTests.test_payment) ... ok
+test_quantity (test_wp5_rules.SalesPreviewTests.test_quantity) ... ok
+test_required_key (test_wp5_rules.SalesPreviewTests.test_required_key) ... ok
+test_valid (test_wp5_rules.SalesPreviewTests.test_valid) ... ok
+test_changed_file (test_wp7_checkpoint.CheckpointTests.test_changed_file) ... ok
+test_duplicate_batch (test_wp7_checkpoint.CheckpointTests.test_duplicate_batch) ... ok
+test_new_batch_duplicate_content (test_wp7_checkpoint.CheckpointTests.test_new_batch_duplicate_content) ... ok
+test_new_data_pending_validation (test_wp7_checkpoint.CheckpointTests.test_new_data_pending_validation) ... ok
+test_new_file_in_closed_batch (test_wp7_checkpoint.CheckpointTests.test_new_file_in_closed_batch) ... ok
+test_quarantine_preserves_input (test_wp7_checkpoint.CheckpointTests.test_quarantine_preserves_input) ... ok
+test_schema_drift (test_wp7_checkpoint.CheckpointTests.test_schema_drift) ... ok
+test_unreadable_count_is_unknown (test_wp7_checkpoint.CheckpointTests.test_unreadable_count_is_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.284s
+
+OK

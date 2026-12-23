@@ -1,0 +1,18 @@
+[
+  {
+    "status": "HOLD",
+    "source_count": 3,
+    "accepted_count": 0,
+    "rejected_count": 0,
+    "quarantined_count": 3,
+    "difference": 0
+  },
+  {
+    "status": "HOLD",
+    "source_count": 12,
+    "accepted_count": 0,
+    "rejected_count": 0,
+    "quarantined_count": 12,
+    "difference": 0
+  }
+]

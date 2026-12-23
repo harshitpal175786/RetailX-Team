@@ -1,0 +1,72 @@
+{
+  "Comment": "Curate activity and verify the committed Oracle sales export",
+  "StartAt": "ActivityChoice",
+  "States": {
+    "ActivityChoice": {
+      "Type": "Choice",
+      "Choices": [{"Variable": "$.run_glue", "BooleanEquals": true, "Next": "CurateActivity"}],
+      "Default": "Prepare"
+    },
+    "CurateActivity": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Parameters": {
+        "JobName.$": "$.glue_job_name",
+        "Arguments": {
+          "--INPUT_PATH.$": "$.activity_input",
+          "--OUTPUT_PATH.$": "$.activity_output",
+          "--BATCH_ID.$": "$.manifest.batch_id"
+        }
+      },
+      "ResultPath": "$.glue_result",
+      "Next": "Prepare"
+    },
+    "Prepare": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${VALIDATOR_LAMBDA_ARN}",
+        "Payload": {
+          "mode": "prepare",
+          "manifest.$": "$.manifest",
+          "result_location.$": "$.result_location"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Next": "RunAthena"
+    },
+    "RunAthena": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::athena:startQueryExecution.sync",
+      "Parameters": {
+        "QueryString.$": "$.sql",
+        "ResultConfiguration": {"OutputLocation.$": "$.result_location"}
+      },
+      "ResultPath": "$.query",
+      "Next": "Compare"
+    },
+    "Compare": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${VALIDATOR_LAMBDA_ARN}",
+        "Payload": {
+          "mode": "verify",
+          "batch_id.$": "$.batch_id",
+          "expected_count.$": "$.expected_count",
+          "expected_net.$": "$.expected_net",
+          "query_execution_id.$": "$.query.QueryExecutionId"
+        }
+      },
+      "ResultPath": "$.comparison",
+      "Next": "Decision"
+    },
+    "Decision": {
+      "Type": "Choice",
+      "Choices": [{"Variable": "$.comparison.Payload.verified", "BooleanEquals": true, "Next": "Verified"}],
+      "Default": "Mismatch"
+    },
+    "Verified": {"Type": "Succeed"},
+    "Mismatch": {"Type": "Fail", "Error": "ReconciliationMismatch", "Cause": "Sales totals differ"}
+  }
+}

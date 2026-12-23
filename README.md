@@ -1,74 +1,129 @@
-# RetailX | Team workspace
+# RETAILX Data Engineering
 
-Five people develop on separate computers. M1 runs the reviewed code against the shared integration environment. This repository follows the two workstreams in the supplied **RETAILX Project Flow**. It contains the project structure, interfaces, synthetic pilot and input checker. The pipeline components are still to be implemented.
+## Architecture deliverables
 
-## Run from VS Code
+- [Architecture and technology stack report](docs/RETAILX_Architecture_Report.pdf)
+- [Architecture diagram](docs/RETAILX_Architecture_Diagram.png)
+- [Report generator](docs/build_architecture_report.py)
 
-Open this repository as the workspace. Follow [S3 and Oracle setup](docs/vscode.md) to run the read-only connection test. VS Code runs the Python client and SQL worksheets. The Oracle server runs SQL and PL/SQL. M1 reads from the private S3 bucket and connects to Oracle independently.
+An Oracle warehouse and AWS data lake pipeline for retail CSV and JSONL files.
+The two workstreams share batch identity and reconcile their outputs.
 
-## Start here
-
-1. Clone the team repository. Create a branch for your task, for example `git switch -c m3/flatten-events`.
-2. Read the [six timed phases](docs/phases.md), [data contract](shared/contract.md) and [sample expectations](tests/README.md). Start on the nine files in `tests/sample/` in a disposable environment.
-3. Run `python3 -m unittest discover -s tests` to check the starter. On Windows substitute `py -3` for `python3`. Run `python3 shared/check_inputs.py oracle/raw/source` to verify all 38 bundled challenge files.
-4. Stage only your own changes, inspect `git diff --cached`, commit and run `git push -u origin HEAD`. Open a pull request and record the test result. Ask the receiving member to review it.
-5. After merge, return to a clean working tree. Run `git switch main` and `git pull --ff-only origin main`. Create a fresh branch for the next task.
-
-## Where the files live
-
-The [original October challenge inputs](oracle/raw/source/) are 37 CSV files and one JSONL file. Every clone contains the same files. Use this folder as the source for initial profiling and S3 upload. Keep the supplied filenames, including the invalid date. Never edit these files. Keep the [synthetic pilot](tests/sample/) separate and use a different batch ID and S3 prefix for each run.
-
-## Folder ownership
-
-| Member | Start in | Responsibility |
-|---|---|---|
-| M1 | [Python](python/runner/), [profiling](python/profiling/), [ingestion](python/ingestion/), [reconciliation](reconciliation/) | Integrate the batch, coordinate exchange with M5 and record results. |
-| M2 | [Oracle](oracle/) | Own the raw, staging, validation, reject and PL/SQL folders. Hand accepted rows to M4. |
-| M3 | [Glue and PySpark](aws/glue/pyspark/), [activity](oracle/warehouse/activity/) | Flatten JSONL, preserve failures and supply activity fact SQL. |
-| M4 | [Warehouse](oracle/warehouse/), [Oracle analytics](oracle/analytics/) | Own dimensions, facts, product history and ten analytical queries. |
-| M5 | [AWS](aws/), [exchange](exchange/) | Manage S3, Glue Catalog, Athena, Lambda, Step Functions and CloudWatch. Coordinate connectivity with M2. |
-
-## Daily data flow
+## Architecture
 
 ```mermaid
 flowchart TD
-  A[Original source files] --> B[S3 raw landing]
-  B --> C[Python and Pandas profiling]
-  C --> D[Manifest and ingestion]
-  D --> E[Oracle raw and staging]
-  E --> F[PL/SQL validation]
-  F --> G[Rejects and quarantine]
-  F --> H[Warehouse and product history]
-  H --> I[Oracle analytics]
-  D --> J[Glue and PySpark]
-  J --> K[Processed Parquet on S3]
-  K --> L[Glue Catalog and Athena]
-  J --> X[Verified JDBC or controlled S3 exchange]
-  X --> E
-  H --> Y[Committed export]
-  Y --> K
-  I --> R[Reconcile rows, revenue and keys]
-  G --> R
-  L --> R
-  R -->|Pass| P[Approved reports and evidence]
-  R -->|Fail| Q[Keep prior approval and retry]
-  T[Lambda and Step Functions] --> D
-  T --> M[CloudWatch logs and alarms]
+  A[Original CSV and JSONL] --> B[S3 raw]
+  A --> C[Python and Pandas profiling]
+  B --> D[Python Oracle landing]
+  D --> E[PL/SQL validation]
+  E --> F[Typed staging / rejects / quarantine]
+  F --> G[Oracle dimensions, SCD2 and sales fact]
+  G --> H[Oracle analytical SQL]
+  G --> I[Committed sales export to S3 Parquet]
+  B --> J[Glue PySpark activity transformation]
+  J --> K[Processed activity Parquet]
+  I --> L[Glue Catalog and Athena]
+  K --> L
+  L --> M[Step Functions verification]
+  M --> N[CloudWatch execution logs]
+  E --> O[Batch reconciliation]
+  M --> O
 ```
 
-## Implementation order
+The supplied workflow uses S3 exchange. A direct Glue-to-Oracle JDBC route
+requires a separately verified reachable endpoint. The current workflow
+verifies candidate data and does not automatically approve a reporting release.
 
-| Step | Where to work | Completion check |
+## Grain and assumptions
+
+- **Sales** — one accepted transaction ID per fact row.
+- **Product** — one version per product and effective start, with a half-open
+  validity interval. The baseline begins at 1900-01-01 because no earlier
+  effective date is supplied. Updates begin at India-local midnight.
+- **Customer** — a missing customer uses dimension key 0. Known unmatched
+  references are rejected during validation.
+- **Amounts** — Oracle NUMBER and Parquet decimal values preserve two-decimal
+  sales amounts. Compare count and net exactly.
+- **Inventory** — movements are signed. Absolute on-hand needs an authoritative
+  opening balance. The analytics report marks missing openings explicitly.
+- **Identity** — file SHA-256, batch ID and source row identify landed records.
+  Preserve original files. Validate before deduplicating. Conflicting valid
+  keys are quarantined.
+
+## Setup
+
+Open the project root in VS Code. Use Python 3.12, Oracle 19c or later, and
+an Oracle project schema. SQL Developer or a worksheet supporting script
+execution can run the SQL files. For Spark, use a compatible Java and PySpark
+environment. Glue runs its own Spark environment.
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pip install -r python/ingestion/requirements.txt
+python -m pip install pandas pyspark pyarrow
+$env:ORACLE_DSN = "localhost:1521/FREEPDB1"
+$env:ORACLE_USER = "PL_RETAIL"
+```
+
+Replace the example Oracle values with the project schema and service.
+The Python loader prompts for the schema password. Keep credentials out of
+source files and submission evidence. Use the team's approved AWS deployment
+process for cloud access.
+
+## Run order
+
+Run from the repository root. Use a disposable schema for the synthetic pilot.
+DDL commits implicitly. Install each schema once and inspect errors before
+continuing. Do not rerun table creation over existing objects.
+
+| Order | Work package | Files and action |
 |---|---|---|
-| 1. Profile locally | [Python profiling](python/profiling/) | Record schema, count, nulls, duplicates and anomalies. |
-| 2. Land original files | [S3](aws/s3/) | Keep bytes unchanged and record the batch and file IDs. |
-| 3. Set up Oracle | [Raw tables](oracle/raw/), [staging](oracle/staging/) | Trace a record back to its file and row number. |
-| 4. Test exchange | [Connectivity decision](exchange/) | Prove the chosen route with the synthetic pilot. |
-| 5. Validate and transform | [Validation](oracle/validation/), [rejects](oracle/rejects/), [PL/SQL](oracle/plsql/), [Spark](aws/glue/pyspark/) | Account for every row once, including parse errors. |
-| 6. Build warehouse and cloud tables | [Dimensions](oracle/warehouse/dimensions/), [facts](oracle/warehouse/facts/), [SCD2](oracle/warehouse/scd2/), [catalog](aws/glue/catalog/) | Check the midnight boundary on 16 October. |
-| 7. Query and compare | [Oracle](oracle/analytics/), [Athena](aws/athena/), [reconciliation](reconciliation/), [tests](tests/) | Compare counts and net totals, then replay the batch. |
-| 8. Automate and submit | [Lambda](aws/lambda/), [Step Functions](aws/step_functions/), [CloudWatch](aws/cloudwatch/), [evidence](docs/evidence/) | Demonstrate a failure, successful recovery and unchanged prior results. |
+| 1 | WP1 | Run `python python/profiling/wp1_profiling.py`. Review the generated reports under `wp1_output/`. |
+| 2 | WP2 | Run [install_wp2.sql](oracle/install_wp2.sql) as a SQL script. It includes landing, staging and quality SQL. Load the sample, then the full batch. |
+| 3 | WP3 | Run [install_wp3.sql](oracle/install_wp3.sql) once. Call the warehouse package through the runner and verify history and revenue. |
+| 4 | WP4 | Run [01_reports.sql](oracle/analytics/01_reports.sql). Follow the [tuning runbook](oracle/analytics/WP4_RUNBOOK.md) and record the opening-stock limitation. |
+| 5 | WP5 | Run tests, the parameterized runner and the PySpark transformation. See [WP5](python/runner/WP5_RUNBOOK.md). |
+| 6 | WP6 | Follow [WP6](aws/WP6_RUNBOOK.md) for S3 exchange, Glue, catalog, Athena and the Step Functions workflow. |
+| 7 | WP7 | Follow [WP7](python/runner/WP7_RUNBOOK.md) for schema changes, duplicate batches and before/after reconciliation. |
+| 8 | WP8 | Collect evidence and prepare each member's [viva notes](docs/viva.md). |
 
-Development starts with local profiling. The scheduled workflow archives original files in S3 before profiling. Use [controlled S3 exchange](exchange/) unless a Glue-to-Oracle connection has passed a real test.
+For SQL clients without nested script support, run the included files in the
+order shown in each installer. Verify package status before loading.
 
-Use individual credentials. Only the original challenge dataset is bundled. Keep the repository private. Do not commit additional exports, secrets, wallets, private logs or raw reject payloads. The published challenge lists teams of three or four. Confirm the fifth participant with the organizer.
+### Pilot and full batch
+
+```powershell
+python -m unittest discover -s tests -v
+python -m python.runner.run_pipeline --root tests/sample --batch sample_v1 --execute --warehouse
+python -m python.runner.run_pipeline --root data/raw --batch oct26_v1 --execute --warehouse
+```
+
+The runner commits raw landing before validation. Validation and warehouse
+changes share a transaction. A failed reconciliation rolls back derived
+changes. Keep sample and full batches separate. Use the same batch ID for an
+identical retry. The optional WP7 gate holds closed-batch replays before
+opening Oracle.
+
+### Verify Oracle
+
+Run [04_reconciliation.sql](oracle/validation/04_reconciliation.sql) with
+the desired batch ID. Run [03_verify.sql](oracle/warehouse/validation/03_verify.sql)
+with the same batch. Check file-level differences, fact count, net revenue and
+product validity intervals. For the original full batch, prior results showed
+384,160 source rows, 382,031 accepted, 1,634 rejected and 495 quarantined.
+Accepted sales totaled 299,055 and 2,141,334,875.63 net.
+
+### Cloud execution
+
+The AWS runbook gives the catalog DDL, Glue job arguments, workflow rendering
+and controlled mismatch test. Use the actual bucket and deployed function/job
+names. The raw publisher is optional when files already exist in the required
+layout. Save actual execution IDs and logs. Cloud deployment is not implied
+by the presence of scripts.
+
+## Evidence and ownership
+
+See the [evidence index](docs/evidence/README.md) and [viva guide](docs/viva.md).
+Keep private data, credentials and raw reject payloads out of submitted logs.
+Each member should verify their contribution and explain a trade-off.
