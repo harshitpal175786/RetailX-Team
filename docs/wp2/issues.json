@@ -1,0 +1,44 @@
+[
+  {
+    "dataset": "sales",
+    "outcome": "QUARANTINED",
+    "reason": "DUPLICATE",
+    "count": 493
+  },
+  {
+    "dataset": "sales",
+    "outcome": "QUARANTINED",
+    "reason": "KEY_CONFLICT",
+    "count": 2
+  },
+  {
+    "dataset": "sales",
+    "outcome": "REJECTED",
+    "reason": "BAD_DATE",
+    "count": 150
+  },
+  {
+    "dataset": "sales",
+    "outcome": "REJECTED",
+    "reason": "BAD_DISCOUNT",
+    "count": 200
+  },
+  {
+    "dataset": "sales",
+    "outcome": "REJECTED",
+    "reason": "BAD_PRICE",
+    "count": 200
+  },
+  {
+    "dataset": "sales",
+    "outcome": "REJECTED",
+    "reason": "BAD_QUANTITY",
+    "count": 200
+  },
+  {
+    "dataset": "sales",
+    "outcome": "REJECTED",
+    "reason": "UNKNOWN_PRODUCT",
+    "count": 200
+  }
+]

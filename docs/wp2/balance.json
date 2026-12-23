@@ -1,0 +1,344 @@
+[
+  {
+    "filename": "customer_activity.jsonl",
+    "source": 20000,
+    "raw": 20000,
+    "staged": 20000,
+    "accepted": 20000,
+    "rejected": 0,
+    "quarantined": 0
+  },
+  {
+    "filename": "customers.csv",
+    "source": 12000,
+    "raw": 12000,
+    "staged": 12000,
+    "accepted": 12000,
+    "rejected": 0,
+    "quarantined": 0
+  },
+  {
+    "filename": "inventory_movements.csv",
+    "source": 50000,
+    "raw": 50000,
+    "staged": 50000,
+    "accepted": 50000,
+    "rejected": 0,
+    "quarantined": 0
+  },
+  {
+    "filename": "products.csv",
+    "source": 1200,
+    "raw": 1200,
+    "staged": 1200,
+    "accepted": 1200,
+    "rejected": 0,
+    "quarantined": 0
+  },
+  {
+    "filename": "products_update_20261016.csv",
+    "source": 180,
+    "raw": 180,
+    "staged": 180,
+    "accepted": 180,
+    "rejected": 0,
+    "quarantined": 0
+  },
+  {
+    "filename": "sales_2026-10-01.csv",
+    "source": 9850,
+    "raw": 9850,
+    "staged": 9850,
+    "accepted": 9819,
+    "rejected": 17,
+    "quarantined": 14
+  },
+  {
+    "filename": "sales_2026-10-02.csv",
+    "source": 9907,
+    "raw": 9907,
+    "staged": 9907,
+    "accepted": 9856,
+    "rejected": 32,
+    "quarantined": 19
+  },
+  {
+    "filename": "sales_2026-10-03.csv",
+    "source": 9914,
+    "raw": 9914,
+    "staged": 9914,
+    "accepted": 9871,
+    "rejected": 23,
+    "quarantined": 20
+  },
+  {
+    "filename": "sales_2026-10-04.csv",
+    "source": 9933,
+    "raw": 9933,
+    "staged": 9933,
+    "accepted": 9889,
+    "rejected": 25,
+    "quarantined": 19
+  },
+  {
+    "filename": "sales_2026-10-05.csv",
+    "source": 10031,
+    "raw": 10031,
+    "staged": 10031,
+    "accepted": 9988,
+    "rejected": 23,
+    "quarantined": 20
+  },
+  {
+    "filename": "sales_2026-10-06.csv",
+    "source": 10199,
+    "raw": 10199,
+    "staged": 10199,
+    "accepted": 10150,
+    "rejected": 31,
+    "quarantined": 18
+  },
+  {
+    "filename": "sales_2026-10-07.csv",
+    "source": 10087,
+    "raw": 10087,
+    "staged": 10087,
+    "accepted": 10035,
+    "rejected": 31,
+    "quarantined": 21
+  },
+  {
+    "filename": "sales_2026-10-08.csv",
+    "source": 9931,
+    "raw": 9931,
+    "staged": 9931,
+    "accepted": 9890,
+    "rejected": 20,
+    "quarantined": 21
+  },
+  {
+    "filename": "sales_2026-10-09.csv",
+    "source": 10041,
+    "raw": 10041,
+    "staged": 10041,
+    "accepted": 9995,
+    "rejected": 28,
+    "quarantined": 18
+  },
+  {
+    "filename": "sales_2026-10-10.csv",
+    "source": 10014,
+    "raw": 10014,
+    "staged": 10014,
+    "accepted": 9972,
+    "rejected": 27,
+    "quarantined": 15
+  },
+  {
+    "filename": "sales_2026-10-11.csv",
+    "source": 10038,
+    "raw": 10038,
+    "staged": 10038,
+    "accepted": 9992,
+    "rejected": 29,
+    "quarantined": 17
+  },
+  {
+    "filename": "sales_2026-10-12.csv",
+    "source": 10099,
+    "raw": 10099,
+    "staged": 10099,
+    "accepted": 10052,
+    "rejected": 33,
+    "quarantined": 14
+  },
+  {
+    "filename": "sales_2026-10-13.csv",
+    "source": 9965,
+    "raw": 9965,
+    "staged": 9965,
+    "accepted": 9931,
+    "rejected": 25,
+    "quarantined": 9
+  },
+  {
+    "filename": "sales_2026-10-14.csv",
+    "source": 9971,
+    "raw": 9971,
+    "staged": 9971,
+    "accepted": 9921,
+    "rejected": 36,
+    "quarantined": 14
+  },
+  {
+    "filename": "sales_2026-10-15.csv",
+    "source": 10016,
+    "raw": 10016,
+    "staged": 10016,
+    "accepted": 9984,
+    "rejected": 20,
+    "quarantined": 12
+  },
+  {
+    "filename": "sales_2026-10-16.csv",
+    "source": 10060,
+    "raw": 10060,
+    "staged": 10060,
+    "accepted": 10023,
+    "rejected": 24,
+    "quarantined": 13
+  },
+  {
+    "filename": "sales_2026-10-17.csv",
+    "source": 10033,
+    "raw": 10033,
+    "staged": 10033,
+    "accepted": 9990,
+    "rejected": 28,
+    "quarantined": 15
+  },
+  {
+    "filename": "sales_2026-10-18.csv",
+    "source": 10016,
+    "raw": 10016,
+    "staged": 10016,
+    "accepted": 9982,
+    "rejected": 19,
+    "quarantined": 15
+  },
+  {
+    "filename": "sales_2026-10-19.csv",
+    "source": 10081,
+    "raw": 10081,
+    "staged": 10081,
+    "accepted": 10037,
+    "rejected": 26,
+    "quarantined": 18
+  },
+  {
+    "filename": "sales_2026-10-20.csv",
+    "source": 10080,
+    "raw": 10080,
+    "staged": 10080,
+    "accepted": 10026,
+    "rejected": 33,
+    "quarantined": 21
+  },
+  {
+    "filename": "sales_2026-10-21.csv",
+    "source": 9941,
+    "raw": 9941,
+    "staged": 9941,
+    "accepted": 9900,
+    "rejected": 27,
+    "quarantined": 14
+  },
+  {
+    "filename": "sales_2026-10-22.csv",
+    "source": 9941,
+    "raw": 9941,
+    "staged": 9941,
+    "accepted": 9890,
+    "rejected": 35,
+    "quarantined": 16
+  },
+  {
+    "filename": "sales_2026-10-23.csv",
+    "source": 10003,
+    "raw": 10003,
+    "staged": 10003,
+    "accepted": 9953,
+    "rejected": 27,
+    "quarantined": 23
+  },
+  {
+    "filename": "sales_2026-10-24.csv",
+    "source": 10126,
+    "raw": 10126,
+    "staged": 10126,
+    "accepted": 10086,
+    "rejected": 27,
+    "quarantined": 13
+  },
+  {
+    "filename": "sales_2026-10-25.csv",
+    "source": 10089,
+    "raw": 10089,
+    "staged": 10089,
+    "accepted": 10050,
+    "rejected": 26,
+    "quarantined": 13
+  },
+  {
+    "filename": "sales_2026-10-26.csv",
+    "source": 9970,
+    "raw": 9970,
+    "staged": 9970,
+    "accepted": 9924,
+    "rejected": 27,
+    "quarantined": 19
+  },
+  {
+    "filename": "sales_2026-10-27.csv",
+    "source": 10057,
+    "raw": 10057,
+    "staged": 10057,
+    "accepted": 10019,
+    "rejected": 26,
+    "quarantined": 12
+  },
+  {
+    "filename": "sales_2026-10-28.csv",
+    "source": 9892,
+    "raw": 9892,
+    "staged": 9892,
+    "accepted": 9851,
+    "rejected": 21,
+    "quarantined": 20
+  },
+  {
+    "filename": "sales_2026-10-29.csv",
+    "source": 10020,
+    "raw": 10020,
+    "staged": 10020,
+    "accepted": 9981,
+    "rejected": 23,
+    "quarantined": 16
+  },
+  {
+    "filename": "sales_2026-10-30.csv",
+    "source": 10045,
+    "raw": 10045,
+    "staged": 10045,
+    "accepted": 9998,
+    "rejected": 31,
+    "quarantined": 16
+  },
+  {
+    "filename": "sales_31-31-2026.csv",
+    "source": 150,
+    "raw": 150,
+    "staged": 150,
+    "accepted": 0,
+    "rejected": 150,
+    "quarantined": 0
+  },
+  {
+    "filename": "stores.csv",
+    "source": 30,
+    "raw": 30,
+    "staged": 30,
+    "accepted": 30,
+    "rejected": 0,
+    "quarantined": 0
+  },
+  {
+    "filename": "suppliers.csv",
+    "source": 250,
+    "raw": 250,
+    "staged": 250,
+    "accepted": 250,
+    "rejected": 0,
+    "quarantined": 0
+  }
+]

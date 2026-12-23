@@ -6,6 +6,7 @@ CREATE TABLE rx_stage (
  gross NUMBER, net NUMBER, payment VARCHAR2(40), channel VARCHAR2(40),
  event_type VARCHAR2(64), device_type VARCHAR2(64), device_os VARCHAR2(64), campaign VARCHAR2(128),
  context_source VARCHAR2(128), fingerprint VARCHAR2(64), parse_error VARCHAR2(32),
- PRIMARY KEY(dataset,file_id,row_no)
+ PRIMARY KEY(dataset,file_id,row_no),
+ FOREIGN KEY(dataset,file_id,row_no) REFERENCES rx_raw(dataset,file_id,row_no)
 );
 CREATE INDEX rx_stage_batch ON rx_stage(batch_id,dataset);

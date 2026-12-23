@@ -17,13 +17,28 @@ END;
 CREATE OR REPLACE PROCEDURE rx_assert_batch(p_batch VARCHAR2) IS
  n NUMBER;
 BEGIN
- SELECT COUNT(*) INTO n FROM rx_files f WHERE batch_id=p_batch AND
- source_count <> (SELECT COUNT(*) FROM rx_outcome o WHERE o.file_id=f.file_id AND o.dataset=f.dataset);
+ SELECT COUNT(*) INTO n FROM rx_files WHERE batch_id=p_batch;
+ IF n=0 THEN RAISE_APPLICATION_ERROR(-20002,'Unknown batch'); END IF;
+ SELECT COUNT(*) INTO n FROM rx_file_balance WHERE batch_id=p_batch AND
+ (source_count<>raw_count OR raw_count<>staged_count OR
+ staged_count<>accepted_count+rejected_count+quarantined_count);
  IF n > 0 THEN RAISE_APPLICATION_ERROR(-20001,'Unbalanced file outcomes'); END IF;
 END;
 /
 CREATE OR REPLACE FUNCTION rx_day_string(v DATE) RETURN VARCHAR2 DETERMINISTIC IS
 BEGIN
  RETURN TO_CHAR(v,'YYYY-MM-DD');
+END;
+/
+CREATE OR REPLACE TRIGGER rx_raw_immutable
+BEFORE UPDATE OR DELETE ON rx_raw
+BEGIN
+ RAISE_APPLICATION_ERROR(-20003,'Landing data is append-only');
+END;
+/
+CREATE OR REPLACE TRIGGER rx_files_immutable
+BEFORE UPDATE OR DELETE ON rx_files
+BEGIN
+ RAISE_APPLICATION_ERROR(-20003,'Landing data is append-only');
 END;
 /

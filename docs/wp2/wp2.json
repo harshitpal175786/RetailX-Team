@@ -1,0 +1,13 @@
+{
+  "files": 38,
+  "source": 384160,
+  "raw": 384160,
+  "staged": 384160,
+  "accepted": 382715,
+  "rejected": 950,
+  "quarantined": 495,
+  "status": "committed",
+  "batch": "oct26_v1",
+  "engine": "sqlite",
+  "events": "arrow"
+}

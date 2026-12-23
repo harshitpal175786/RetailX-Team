@@ -75,13 +75,13 @@ def statements(path):
     return [s.strip() for s in sql(path).split(";") if s.strip()]
 
 
-def install(db, oracle):
+def install(db, oracle, wp2=False):
     cur = db.cursor()
     for path in (
         "raw/01_tables.sql",
         "staging/02_tables.sql",
         "rejects/03_outcomes.sql",
-        "warehouse/dimensions/05_dimensions.sql",
+        *([] if wp2 else ["warehouse/dimensions/05_dimensions.sql"]),
     ):
         for stmt in statements(path):
             cur.execute(stmt)
@@ -93,6 +93,14 @@ def install(db, oracle):
         errors = cur.fetchall()
         if errors:
             raise RuntimeError(errors)
+    else:
+        for table in ("rx_raw", "rx_files"):
+            for action in ("UPDATE", "DELETE"):
+                cur.execute(f"""CREATE TRIGGER {table}_{action}_immutable BEFORE {action} ON {table}
+                            BEGIN SELECT RAISE(ABORT, 'Landing data is append-only'); END""")
+    if wp2:
+        db.commit()
+        return
     dates = [dt.date(2026, 10, d) for d in range(1, 32)]
     cur.executemany(
         "INSERT INTO dim_date VALUES " + ("(:1,:2,:3)" if oracle else "(?,?,?)"),
@@ -101,7 +109,7 @@ def install(db, oracle):
     db.commit()
 
 
-def run(folder, work, batch, events="arrow", oracle=False, init=False):
+def run(folder, work, batch, events="arrow", oracle=False, init=False, wp2=False):
     if not re.fullmatch("[A-Za-z0-9_-]{1,64}", batch):
         raise ValueError("Use a short alphanumeric batch ID")
     folder, work = Path(folder).resolve(), Path(work).resolve()
@@ -111,7 +119,7 @@ def run(folder, work, batch, events="arrow", oracle=False, init=False):
     db = connect(oracle, work)
     try:
         if fresh or (oracle and init):
-            install(db, oracle)
+            install(db, oracle, wp2)
         cur = db.cursor()
         cur.execute("SELECT dataset,file_id,batch_id FROM rx_files")
         seen = {(k, h): b for k, h, b in cur.fetchall()}
@@ -151,6 +159,21 @@ def run(folder, work, batch, events="arrow", oracle=False, init=False):
             cur.execute(sql("validation/classify.sql"), dict(batch=batch, kind=kind))
         if oracle:
             cur.callproc("rx_assert_batch", [batch])
+        if wp2:
+            from wp2_balance import audit
+
+            result = audit(cur, batch, out)
+            quality(cur, batch, out)
+            db.commit()
+            result.update(
+                status="committed",
+                batch=batch,
+                engine="oracle" if oracle else "sqlite",
+                events=events,
+            )
+            (out / "wp2.json").write_text(json.dumps(result, indent=2))
+            log(**result)
+            return result
         for path in (
             "warehouse/scd2/06_products.sql",
             "warehouse/facts/07_facts.sql",
@@ -193,6 +216,11 @@ if __name__ == "__main__":
     parser.add_argument("--batch", required=True)
     parser.add_argument("--events", choices=["arrow", "spark"], default="arrow")
     parser.add_argument("--oracle", action="store_true")
+    parser.add_argument(
+        "--wp2",
+        action="store_true",
+        help="Stop at staging and reconciliation in a dedicated schema",
+    )
     parser.add_argument(
         "--init",
         action="store_true",

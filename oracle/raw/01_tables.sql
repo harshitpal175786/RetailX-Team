@@ -15,3 +15,6 @@ CREATE TABLE rx_raw (
  PRIMARY KEY(dataset,file_id,row_no), FOREIGN KEY(dataset,file_id) REFERENCES rx_files(dataset,file_id)
 );
 CREATE INDEX rx_raw_batch ON rx_raw(batch_id,dataset);
+CREATE VIEW rx_landing AS
+ SELECT f.filename,f.ingested_at,r.* FROM rx_files f JOIN rx_raw r
+ ON f.dataset=r.dataset AND f.file_id=r.file_id AND f.batch_id=r.batch_id;

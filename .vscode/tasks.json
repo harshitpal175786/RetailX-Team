@@ -69,6 +69,132 @@
         "cwd": "${workspaceFolder}"
       },
       "problemMatcher": []
+    },
+    {
+      "label": "RetailX - WP2 Oracle pilot - initialize empty schema",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "python/runner/run.py",
+        "--wp2",
+        "--oracle",
+        "--folder",
+        "tests/sample",
+        "--batch",
+        "sample_v1",
+        "--work",
+        "work/wp2-oracle-pilot",
+        "--init"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "ORACLE_DSN": "${input:oracleDsn}",
+          "ORACLE_USER": "${input:oracleUser}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "RetailX - WP2 Oracle pilot - run or replay",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "python/runner/run.py",
+        "--wp2",
+        "--oracle",
+        "--folder",
+        "tests/sample",
+        "--batch",
+        "sample_v1",
+        "--work",
+        "work/wp2-oracle-pilot"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "ORACLE_DSN": "${input:oracleDsn}",
+          "ORACLE_USER": "${input:oracleUser}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "RetailX - WP2 Oracle October - initialize empty schema",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "python/runner/run.py",
+        "--wp2",
+        "--oracle",
+        "--folder",
+        "oracle/raw/source",
+        "--batch",
+        "oct26_v1",
+        "--work",
+        "work/wp2-oracle-October",
+        "--init"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "ORACLE_DSN": "${input:oracleDsn}",
+          "ORACLE_USER": "${input:oracleUser}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "RetailX - WP2 Oracle October - run or replay",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "python/runner/run.py",
+        "--wp2",
+        "--oracle",
+        "--folder",
+        "oracle/raw/source",
+        "--batch",
+        "oct26_v1",
+        "--work",
+        "work/wp2-oracle-October"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "ORACLE_DSN": "${input:oracleDsn}",
+          "ORACLE_USER": "${input:oracleUser}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "oracleDsn",
+      "type": "promptString",
+      "description": "Test Oracle host:port/service_name"
+    },
+    {
+      "id": "oracleUser",
+      "type": "promptString",
+      "description": "Dedicated WP2 schema username"
     }
   ]
 }
