@@ -10,6 +10,8 @@ exports/
 *.csv
 *.jsonl
 !tests/sample/*.csv
+!docs/wp1/inventory.csv
+!docs/wp1/columns.csv
 !tests/sample/*.jsonl
 *.zip
 *.pem

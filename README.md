@@ -1,5 +1,7 @@
 # RetailX | Team workspace
 
+**[WP1 investigation](docs/wp1/README.md)** · [Field lineage](docs/wp1/lineage.md) · [File inventory](docs/wp1/inventory.csv) · [Column profiles](docs/wp1/columns.csv)
+
 **[Phase 3 local setup and commands](docs/phase3.md)** · [Verified offline results](docs/evidence/phase3.md)
 
 The offline runner processes local CSV and JSONL files through staging, warehouse loading, reconciliation and ten reports. It runs without AWS. Oracle and PySpark modes need separate native verification. Use the instructions below for team ownership and the later cloud architecture.

@@ -1,5 +1,5 @@
-# Pandas profiling
+# WP1 · M1
 
-**Owner**  M1
+From the repository root, run `python3 python/profiling/wp1.py` with Pandas installed. The script checks the 38 original files against the shared reference and regenerates the [investigation](../../docs/wp1/README.md) and both inventory CSVs. The [lineage](../../docs/wp1/lineage.md) describes the actual mappings. Review it whenever a loader or target changes.
 
-Profile each original dataset and produce counts, inferred types, missing values, duplicate keys and at least eight documented defects. Store aggregate reports separately from raw examples.
+Run `python3 -m unittest discover -s tests -p test_wp1.py` to verify the output. For an ad hoc profile of another directory use `python3 python/profiling/profile.py PATH`.

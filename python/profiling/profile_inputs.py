@@ -88,12 +88,25 @@ def inventory(folder):
             col = df[k]
             values = col.dropna()
             typ = "text"
-            if len(values) and pd.to_numeric(values, errors="coerce").notna().all():
-                typ = "number"
-            elif k.endswith(("_ts", "_date", "_from")):
-                typ = "date/time candidate"
+            extra = {}
+            if k.endswith(("_ts", "_date", "_from")):
+                timed = k in ("event_ts", "transaction_ts")
+                fmt = "%Y-%m-%d %H:%M:%S" if timed else "%Y-%m-%d"
+                parsed = pd.to_datetime(values, format=fmt, errors="coerce")
+                extra["invalid_temporal_values"] = int(parsed.isna().sum())
+                if parsed.notna().any():
+                    typ = "timestamp" if timed else "date"
+            elif len(values) and pd.to_numeric(values, errors="coerce").notna().all():
+                typ = (
+                    "integer"
+                    if values.astype(str).str.fullmatch(r"[+-]?\d+").all()
+                    else "decimal"
+                )
             columns[k] = dict(
-                type=typ, null_rate=round(float(col.isna().mean()), 6) if rows else None
+                type=typ,
+                null_count=int(col.isna().sum()),
+                **extra,
+                null_rate=round(float(col.isna().mean()), 6) if rows else None,
             )
         yield dict(
             filename=p.name,
