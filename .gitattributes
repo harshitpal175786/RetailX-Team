@@ -1,1 +1,2 @@
-oracle/raw/source/* -text -diff
+* text=auto eol=lf
+oracle/raw/source/* -text -diff !eol
