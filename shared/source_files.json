@@ -1,0 +1,154 @@
+{
+  "customer_activity.jsonl": {
+    "sha256": "ef13fc6f7d0b990463fd5a462bd43f9f3b0c50dade23fe66ca78269ef1a43a8e",
+    "bytes": 4355298
+  },
+  "customers.csv": {
+    "sha256": "138f280c5ab08b801ec23ffaaa27472806c3b548ecb10e3ea94b4aa6a34aafba",
+    "bytes": 926736
+  },
+  "inventory_movements.csv": {
+    "sha256": "7fa9bded867962babcc9c76c1cf14d065e40d9693926538afadfc8f3ab6b5d16",
+    "bytes": 2737759
+  },
+  "products.csv": {
+    "sha256": "a6fb862f1167bb31ac488a9f3458681e7aa3d0265739879bc476b88160b1eaec",
+    "bytes": 62674
+  },
+  "products_update_20261016.csv": {
+    "sha256": "273a4e2b5ca1b6768be4a1ae81aeca2ac48da35b991b517dede7428b3649a668",
+    "bytes": 11477
+  },
+  "sales_2026-10-01.csv": {
+    "sha256": "b7197704386baee2b587aaf54cbc3680e001e7872b78cff1c1f36cfc76cca0fe",
+    "bytes": 905857
+  },
+  "sales_2026-10-02.csv": {
+    "sha256": "5b6736384f5baffb13c9c8668521562b17bd8ff3a0e73214dc655ffdacccdba8",
+    "bytes": 910915
+  },
+  "sales_2026-10-03.csv": {
+    "sha256": "69a3a12063c6e4c04c10e08962049a743a0db80b6ed2e3cbbd21387444d3014c",
+    "bytes": 911167
+  },
+  "sales_2026-10-04.csv": {
+    "sha256": "503310b799c37f4d98adb29da2cd2958f285d5181c1cb2bd5842a158659de968",
+    "bytes": 914076
+  },
+  "sales_2026-10-05.csv": {
+    "sha256": "fd29376b4cc8131ac3b04663ed041293056b34612fb7f530a532d661ae100c4e",
+    "bytes": 922148
+  },
+  "sales_2026-10-06.csv": {
+    "sha256": "58ee8c21cdebf4dafdc7714265dde1754058c7942f4584cb47aba2719a6a747a",
+    "bytes": 937439
+  },
+  "sales_2026-10-07.csv": {
+    "sha256": "d8d994a52d47965b1f9119049571e1f658ac2c3542cf330ff9e906a8d30122e8",
+    "bytes": 927082
+  },
+  "sales_2026-10-08.csv": {
+    "sha256": "7251468390bfd1ab10edc8bc838cbb6e28c509a4ddf68d5a005d3718f94b0304",
+    "bytes": 913136
+  },
+  "sales_2026-10-09.csv": {
+    "sha256": "28b50d0e31716649634a30e02828e7f7f06bfc9fe73624675b76d56f445b2700",
+    "bytes": 922794
+  },
+  "sales_2026-10-10.csv": {
+    "sha256": "b38991ab42e394f582564e14d5171eb018cf9620df3dd47b2f598ac51507a5d9",
+    "bytes": 920960
+  },
+  "sales_2026-10-11.csv": {
+    "sha256": "9db01f66e68da1dd1609c0734a58ab74dad5dec4eef65dd22c26a8316a003967",
+    "bytes": 922754
+  },
+  "sales_2026-10-12.csv": {
+    "sha256": "b40454154981178bfc882a9e3e4b80153cf03f0f376b592798c0ab591b0c8dbe",
+    "bytes": 928612
+  },
+  "sales_2026-10-13.csv": {
+    "sha256": "6ce14c1f4c68cfc96745a35304f5815fa9128793649dc0e2a62455cb52c2f6a6",
+    "bytes": 916257
+  },
+  "sales_2026-10-14.csv": {
+    "sha256": "a0a7302e59a24c32f0cf05540d4fba7bde74a05be21f1e50552dc9db47e3deb2",
+    "bytes": 916890
+  },
+  "sales_2026-10-15.csv": {
+    "sha256": "cf28684e7582df9af3fd3156148d7331b8956086ed15605221cdca1ca32316c2",
+    "bytes": 921953
+  },
+  "sales_2026-10-16.csv": {
+    "sha256": "8e74d8ed8342c42469c4267e301f3fb42c292873aaf94c9a040b5f92578240e9",
+    "bytes": 924018
+  },
+  "sales_2026-10-17.csv": {
+    "sha256": "bd20bb35595115ae6abfae03de4607bb4d8d3c4030a30de7314a000b56b16b5b",
+    "bytes": 922084
+  },
+  "sales_2026-10-18.csv": {
+    "sha256": "ea88136cf7fe5df77f43adba85fb7d5fc569fbfb3c6b0ac687afa9aed6825529",
+    "bytes": 920727
+  },
+  "sales_2026-10-19.csv": {
+    "sha256": "3778d49b457d3e88693be92e010198e736cdec4a334ff62cb22186faee7b322e",
+    "bytes": 927542
+  },
+  "sales_2026-10-20.csv": {
+    "sha256": "171547b3b92b5e1211a3640ab2d1ecc808d6166e5b0ab46398d09c9e4a8bffe9",
+    "bytes": 927389
+  },
+  "sales_2026-10-21.csv": {
+    "sha256": "b26b305be853db3cf73c2a22b8371ac0f6f04bf6cc42846e0efa93674020c13d",
+    "bytes": 913864
+  },
+  "sales_2026-10-22.csv": {
+    "sha256": "b186317764ce3655d5b320962441fbc34bcc30442e40d6172a95af4b1f098054",
+    "bytes": 913712
+  },
+  "sales_2026-10-23.csv": {
+    "sha256": "295a8434cbd66b5640633770b994ba5614a9099d87e6ee65e43f6daeb78e9434",
+    "bytes": 919309
+  },
+  "sales_2026-10-24.csv": {
+    "sha256": "2879303d5d3096c262c2924311f324005d0ab02c45984380d4dbdb20edb8dd97",
+    "bytes": 931335
+  },
+  "sales_2026-10-25.csv": {
+    "sha256": "ed70c8411d66512188b80895888709c7226ec37853119dd25fa3562405673cb3",
+    "bytes": 927697
+  },
+  "sales_2026-10-26.csv": {
+    "sha256": "77ffba092f8d4dce593a92d7376ceffbcbe72cd3d6078a35de1e81eda8619608",
+    "bytes": 916695
+  },
+  "sales_2026-10-27.csv": {
+    "sha256": "db70e4eab4f32f9d5e480493ef485fc52fff217028751ad7f31e4d10a5144c75",
+    "bytes": 924619
+  },
+  "sales_2026-10-28.csv": {
+    "sha256": "da18fab65802319e607839c53bbf39202b405c763e2806f6db9c064a9928c69c",
+    "bytes": 909449
+  },
+  "sales_2026-10-29.csv": {
+    "sha256": "5d6b78cc116bacba2a3d12f4dc790ce246e732f4de66448f62a6c1ebc645f3a7",
+    "bytes": 921319
+  },
+  "sales_2026-10-30.csv": {
+    "sha256": "2ac49b0a16fd49b3eb7e09e96172116b8eb4fb334f9df60ccf57450f93125d00",
+    "bytes": 924313
+  },
+  "sales_31-31-2026.csv": {
+    "sha256": "961f67aaafcb1252fe41c26d6726ec6cf31577416d90b530286654260d54d7a5",
+    "bytes": 12579
+  },
+  "stores.csv": {
+    "sha256": "3460acf5f0d4cb1250d8cf4c0d19be85e1f245080fe6e67a3e936045df21ecdb",
+    "bytes": 1452
+  },
+  "suppliers.csv": {
+    "sha256": "35004e273c0c049404b5fe974b708f52477e5417a4e6056e128063e50370deee",
+    "bytes": 8382
+  }
+}

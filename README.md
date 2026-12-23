@@ -1,0 +1,66 @@
+# RetailX | Team workspace
+
+Five people develop on separate computers. M1 runs the reviewed code against the shared integration environment. This repository follows the two workstreams in the supplied **RETAILX Project Flow**. It contains the project structure, interfaces, synthetic pilot and input checker. The pipeline components are still to be implemented.
+
+## Start here
+
+1. Clone the team repository. Create a branch for your task, for example `git switch -c m3/flatten-events`.
+2. Read the [six timed phases](docs/phases.md), [data contract](shared/contract.md) and [sample expectations](tests/README.md). Start on the nine files in `tests/sample/` in a disposable environment.
+3. Run `python3 -m unittest discover -s tests` to check the starter. On Windows substitute `py -3` for `python3`. Authorized members can compare the original files with `python3 shared/check_inputs.py "/path/to/STUDENT_PACKAGE/data/raw"`. Keep original inputs outside this checkout.
+4. Stage only your own changes, inspect `git diff --cached`, commit and run `git push -u origin HEAD`. Open a pull request and record the test result. Ask the receiving member to review it.
+5. After merge, return to a clean working tree. Run `git switch main` and `git pull --ff-only origin main`. Create a fresh branch for the next task.
+
+## Folder ownership
+
+| Member | Start in | Responsibility |
+|---|---|---|
+| M1 | [Python](python/runner/), [profiling](python/profiling/), [ingestion](python/ingestion/), [reconciliation](reconciliation/) | Integrate the batch, coordinate exchange with M5 and record results. |
+| M2 | [Oracle](oracle/) | Own the raw, staging, validation, reject and PL/SQL folders. Hand accepted rows to M4. |
+| M3 | [Glue and PySpark](aws/glue/pyspark/), [activity](oracle/warehouse/activity/) | Flatten JSONL, preserve failures and supply activity fact SQL. |
+| M4 | [Warehouse](oracle/warehouse/), [Oracle analytics](oracle/analytics/) | Own dimensions, facts, product history and ten analytical queries. |
+| M5 | [AWS](aws/), [exchange](exchange/) | Manage S3, Glue Catalog, Athena, Lambda, Step Functions and CloudWatch. Coordinate connectivity with M2. |
+
+## Daily data flow
+
+```mermaid
+flowchart TD
+  A[Original source files] --> B[S3 raw landing]
+  B --> C[Python and Pandas profiling]
+  C --> D[Manifest and ingestion]
+  D --> E[Oracle raw and staging]
+  E --> F[PL/SQL validation]
+  F --> G[Rejects and quarantine]
+  F --> H[Warehouse and product history]
+  H --> I[Oracle analytics]
+  D --> J[Glue and PySpark]
+  J --> K[Processed Parquet on S3]
+  K --> L[Glue Catalog and Athena]
+  J --> X[Verified JDBC or controlled S3 exchange]
+  X --> E
+  H --> Y[Committed export]
+  Y --> K
+  I --> R[Reconcile rows, revenue and keys]
+  G --> R
+  L --> R
+  R -->|Pass| P[Approved reports and evidence]
+  R -->|Fail| Q[Keep prior approval and retry]
+  T[Lambda and Step Functions] --> D
+  T --> M[CloudWatch logs and alarms]
+```
+
+## Implementation order
+
+| Step | Where to work | Completion check |
+|---|---|---|
+| 1. Profile locally | [Python profiling](python/profiling/) | Record schema, count, nulls, duplicates and anomalies. |
+| 2. Land original files | [S3](aws/s3/) | Keep bytes unchanged and record the batch and file IDs. |
+| 3. Set up Oracle | [Raw tables](oracle/raw/), [staging](oracle/staging/) | Trace a record back to its file and row number. |
+| 4. Test exchange | [Connectivity decision](exchange/) | Prove the chosen route with the synthetic pilot. |
+| 5. Validate and transform | [Validation](oracle/validation/), [rejects](oracle/rejects/), [PL/SQL](oracle/plsql/), [Spark](aws/glue/pyspark/) | Account for every row once, including parse errors. |
+| 6. Build warehouse and cloud tables | [Dimensions](oracle/warehouse/dimensions/), [facts](oracle/warehouse/facts/), [SCD2](oracle/warehouse/scd2/), [catalog](aws/glue/catalog/) | Check the midnight boundary on 16 October. |
+| 7. Query and compare | [Oracle](oracle/analytics/), [Athena](aws/athena/), [reconciliation](reconciliation/), [tests](tests/) | Compare counts and net totals, then replay the batch. |
+| 8. Automate and submit | [Lambda](aws/lambda/), [Step Functions](aws/step_functions/), [CloudWatch](aws/cloudwatch/), [evidence](docs/evidence/) | Demonstrate a failure, successful recovery and unchanged prior results. |
+
+Development starts with local profiling. The scheduled workflow archives original files in S3 before profiling. Use [controlled S3 exchange](exchange/) unless a Glue-to-Oracle connection has passed a real test.
+
+Use individual credentials. Do not commit original exports, secrets, wallets, private logs or raw reject payloads. The published challenge lists teams of three or four. Confirm the fifth participant with the organizer.

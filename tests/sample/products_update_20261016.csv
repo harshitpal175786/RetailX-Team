@@ -1,0 +1,2 @@
+product_id,product_name,category,unit_cost,list_price,supplier_id,effective_from
+P09999,Test Product,Electronics,40.00,120.00,SUP9999,2026-10-16

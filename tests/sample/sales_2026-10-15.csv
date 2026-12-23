@@ -1,0 +1,4 @@
+transaction_id,transaction_ts,store_id,customer_id,product_id,quantity,unit_price,discount_pct,payment_method,channel,gross_amount,net_amount
+T99999991,2026-10-15 12:00:00,S099,C999999,P09999,2,100.00,0.1,Card,Web,200.00,180.00
+T99999991,2026-10-15 12:00:00,S099,C999999,P09999,2,100.00,0.1,Card,Web,200.00,180.00
+T99999992,2026-10-15 13:00:00,S099,C999999,P09999,0,100.00,0,UPI,Store,0.00,0.00
