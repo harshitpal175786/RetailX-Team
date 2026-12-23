@@ -4,7 +4,7 @@ M1 tracks progress here or in the private team board. Each owner records the tes
 
 ## 1. 09:00–09:20 | Connect the five computers
 
-- [ ] **M1** Create the private repo, invite teammates and confirm that the integration machine can reach Oracle.
+- [ ] **M1** Confirm teammates can clone the private repository and verify that the integration machine can reach Oracle.
 - [ ] **M2** Confirm database access. Reserve a separate test schema and agree on raw and staging columns.
 - [ ] **M3** Confirm Java and PySpark work. Give M1 the runtime versions for the integration machine.
 - [ ] **M4** Agree on keys with M2 and M3. Define product dates, unknown customer key 0 and fact grain.

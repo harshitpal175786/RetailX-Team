@@ -8,6 +8,8 @@ Open this repository as the workspace. Follow [S3 and Oracle setup](docs/vscode.
 
 ## Start here
 
+**[Five-person walkthrough](docs/start-here.md)** covers the first 20 minutes, branches, files to create, review order and pilot checks.
+
 1. Clone the team repository. Create a branch for your task, for example `git switch -c m3/flatten-events`.
 2. Read the [six timed phases](docs/phases.md), [data contract](shared/contract.md) and [sample expectations](tests/README.md). Start on the nine files in `tests/sample/` in a disposable environment.
 3. Run `python3 -m unittest discover -s tests` to check the starter. On Windows substitute `py -3` for `python3`. Run `python3 shared/check_inputs.py oracle/raw/source` to verify all 38 bundled challenge files.
