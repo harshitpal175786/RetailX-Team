@@ -10,9 +10,13 @@ Open this repository as the workspace. Follow [S3 and Oracle setup](docs/vscode.
 
 1. Clone the team repository. Create a branch for your task, for example `git switch -c m3/flatten-events`.
 2. Read the [six timed phases](docs/phases.md), [data contract](shared/contract.md) and [sample expectations](tests/README.md). Start on the nine files in `tests/sample/` in a disposable environment.
-3. Run `python3 -m unittest discover -s tests` to check the starter. On Windows substitute `py -3` for `python3`. Authorized members can compare the original files with `python3 shared/check_inputs.py "/path/to/STUDENT_PACKAGE/data/raw"`. Keep original inputs outside this checkout.
+3. Run `python3 -m unittest discover -s tests` to check the starter. On Windows substitute `py -3` for `python3`. Run `python3 shared/check_inputs.py oracle/raw/source` to verify all 38 bundled challenge files.
 4. Stage only your own changes, inspect `git diff --cached`, commit and run `git push -u origin HEAD`. Open a pull request and record the test result. Ask the receiving member to review it.
 5. After merge, return to a clean working tree. Run `git switch main` and `git pull --ff-only origin main`. Create a fresh branch for the next task.
+
+## Where the files live
+
+The [original October challenge inputs](oracle/raw/source/) are 37 CSV files and one JSONL file. Every clone contains the same files. Use this folder as the source for initial profiling and S3 upload. Keep the supplied filenames, including the invalid date. Never edit these files. Keep the [synthetic pilot](tests/sample/) separate and use a different batch ID and S3 prefix for each run.
 
 ## Folder ownership
 
@@ -67,4 +71,4 @@ flowchart TD
 
 Development starts with local profiling. The scheduled workflow archives original files in S3 before profiling. Use [controlled S3 exchange](exchange/) unless a Glue-to-Oracle connection has passed a real test.
 
-Use individual credentials. Do not commit original exports, secrets, wallets, private logs or raw reject payloads. The published challenge lists teams of three or four. Confirm the fifth participant with the organizer.
+Use individual credentials. Only the original challenge dataset is bundled. Keep the repository private. Do not commit additional exports, secrets, wallets, private logs or raw reject payloads. The published challenge lists teams of three or four. Confirm the fifth participant with the organizer.
