@@ -125,7 +125,16 @@ def load_warehouse(cur, batch):
             cur.execute(stmt, dict(batch=batch))
 
 
-def run(folder, work, batch, events="arrow", oracle=False, init=False, wp2=False, connection=None):
+def run(
+    folder,
+    work,
+    batch,
+    events="arrow",
+    oracle=False,
+    init=False,
+    wp2=False,
+    connection=None,
+):
     if not re.fullmatch("[A-Za-z0-9_-]{1,64}", batch):
         raise ValueError("Use a short alphanumeric batch ID")
     folder, work = Path(folder).resolve(), Path(work).resolve()
@@ -162,11 +171,23 @@ def run(folder, work, batch, events="arrow", oracle=False, init=False, wp2=False
                 "Repeated file content within delivery. Separate the duplicate."
             )
         (out / "profile.json").write_text(json.dumps(files, indent=2))
-        log("profiled", files=len(files), rows=sum(f["source_count"] for f in files))
+        log(
+            "profiled",
+            batch=batch,
+            files=len(files),
+            rows=sum(f["source_count"] for f in files),
+        )
         if not oracle:
             db.execute("BEGIN IMMEDIATE")
         for meta in files:
             load(db.cursor(), batch, folder, meta, out, events, oracle)
+            log(
+                "landed",
+                batch=batch,
+                dataset=meta["dataset"],
+                file_id=meta["file_id"],
+                rows=meta["source_count"],
+            )
         if incoming != {(k, h) for p, k, h in inputs(folder)}:
             raise ValueError("Source changed during load")
         cur.execute(sql("staging/convert.sql"), dict(batch=batch))

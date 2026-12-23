@@ -1,0 +1,39 @@
+{
+  "query": 8,
+  "engine": "SQLite",
+  "same_rows": true,
+  "plans": {
+    "before": [
+      "SCAN s",
+      "SEARCH d USING COVERING INDEX sqlite_autoindex_dim_date_1 (date_key>?)",
+      "CORRELATED SCALAR SUBQUERY 2",
+      "SCAN f",
+      "CORRELATED SCALAR SUBQUERY 1",
+      "SCAN x"
+    ],
+    "after": [
+      "SCAN s",
+      "SEARCH d USING COVERING INDEX sqlite_autoindex_dim_date_1 (date_key>?)",
+      "CORRELATED SCALAR SUBQUERY 2",
+      "SEARCH f USING COVERING INDEX rx_sales_daily (store_id=? AND date_key=?)",
+      "CORRELATED SCALAR SUBQUERY 1",
+      "SCAN x"
+    ]
+  },
+  "measurements_ms": {
+    "after": [
+      6.052,
+      1.824,
+      1.518
+    ],
+    "before": [
+      15988.658,
+      15985.17,
+      17885.864
+    ]
+  },
+  "median_ms": {
+    "after": 1.824,
+    "before": 15988.658
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "engine": "arrow",
+  "source": "customer_activity.jsonl",
+  "sha256": "ef13fc6f7d0b990463fd5a462bd43f9f3b0c50dade23fe66ca78269ef1a43a8e",
+  "records": 20000,
+  "parse_errors": 0,
+  "distinct_ids": 20000,
+  "duplicate_rows": 0
+}

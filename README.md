@@ -1,5 +1,7 @@
 # RetailX | Team workspace
 
+**[WP4 SQL analytics and tuning](docs/wp4/README.md)** · **[WP5 Python and Spark checks](docs/wp5/README.md)**
+
 **[WP2 Oracle setup and offline checks](docs/wp2/README.md)**
 
 **[WP1 investigation](docs/wp1/README.md)** · [Field lineage](docs/wp1/lineage.md) · [File inventory](docs/wp1/inventory.csv) · [Column profiles](docs/wp1/columns.csv)

@@ -1,0 +1,20 @@
+{
+  "rows": {
+    "report_01": 6,
+    "report_02": 90,
+    "report_03": 31,
+    "report_04": 5665,
+    "report_05": 12000,
+    "report_06": 8,
+    "report_07": 6,
+    "report_08": 30,
+    "report_09": 27061,
+    "report_10": 1
+  },
+  "net": "2141334875.63",
+  "negative_positions": 5478,
+  "missing_delivery_days": [
+    "2026-10-31"
+  ],
+  "engine": "SQLite"
+}

@@ -1,0 +1,30 @@
+test_cloud_contract (test_phase3.PhaseThree.test_cloud_contract) ... ok
+test_conflict_and_bad_json (test_phase3.PhaseThree.test_conflict_and_bad_json) ... ok
+test_drift_does_not_change_prior_commit (test_phase3.PhaseThree.test_drift_does_not_change_prior_commit) ... ok
+test_failure_rollback_and_retry (test_phase3.PhaseThree.test_failure_rollback_and_retry) ... ok
+test_pilot_and_renamed_replay (test_phase3.PhaseThree.test_pilot_and_renamed_replay) ... ok
+test_validation (test_phase3.PhaseThree.test_validation) ... ok
+test_documentation_links (test_starter.StarterTests.test_documentation_links) ... ok
+test_event (test_starter.StarterTests.test_event) ... ok
+test_product_update_and_inventory (test_starter.StarterTests.test_product_update_and_inventory) ... ok
+test_sample_sales (test_starter.StarterTests.test_sample_sales) ... ok
+test_all_fields_profiled_and_mapped (test_wp1.Investigation.test_all_fields_profiled_and_mapped) ... ok
+test_inventory_matches_sources (test_wp1.Investigation.test_inventory_matches_sources) ... ok
+test_landing_immutable (test_wp2.LandingTests.test_landing_immutable) ... ok
+test_missing_outcome_fails (test_wp2.LandingTests.test_missing_outcome_fails) ... ok
+test_payload_and_replay (test_wp2.LandingTests.test_payload_and_replay) ... ok
+test_arrow_bad_json_and_repeat (test_wp4_wp5.ReportsAndEvents.test_arrow_bad_json_and_repeat) ... ok
+test_spark_bad_json_and_repeat (test_wp4_wp5.ReportsAndEvents.test_spark_bad_json_and_repeat) ... skipped 'Requires a Spark runtime with loopback sockets'
+test_tied_second_rank_and_replay (test_wp4_wp5.ReportsAndEvents.test_tied_second_rank_and_replay) ... ok
+test_fractional_units (test_wp4_wp5.ValidationRules.test_fractional_units) ... ok
+test_half_cent_boundary (test_wp4_wp5.ValidationRules.test_half_cent_boundary) ... ok
+test_high_discount (test_wp4_wp5.ValidationRules.test_high_discount) ... ok
+test_missing_date (test_wp4_wp5.ValidationRules.test_missing_date) ... ok
+test_missing_store (test_wp4_wp5.ValidationRules.test_missing_store) ... ok
+test_over_half_cent (test_wp4_wp5.ValidationRules.test_over_half_cent) ... ok
+test_unknown_payment (test_wp4_wp5.ValidationRules.test_unknown_payment) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.079s
+
+OK (skipped=1)
