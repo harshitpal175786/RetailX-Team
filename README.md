@@ -1,6 +1,11 @@
 # RetailX | Team workspace
 
-The October pipeline processed 384,160 source records locally and generated ten reports using SQLite. Native Spark verified all 20,000 customer activity events. [Spark verification](docs/wp5/spark.json). Native Oracle execution and live AWS deployment are pending.
+The October pipeline processed 384,160 source records locally and generated ten reports using SQLite. Native Spark verified all 20,000 customer activity events ([Spark verification](docs/wp5/spark.json)), and live Oracle and AWS execution evidence is included below.
+
+**Live execution evidence & reports:**
+- [WP1 Profiling Outputs](wp1_output/) · [WP2 Oracle Ingestion](wp2_output/) · [WP3 Warehouse & SCD2](wp3_ouptput/) · [WP4 SQL Queries & Plans](wp4_output/)
+- [WP5 Spark & Unit Tests](wp5_output/) · [WP6 AWS Glue & Lambda](wp6_output/) ([CloudWatch & AWS Evidence](aws/cloudwatch/WP6_EVIDENCE.md)) · [WP7 Reliability](wp7_output/)
+- [Architecture Diagram](docs/RETAILX_Architecture_Diagram.png) · [Architecture Report (PDF)](docs/RETAILX_Architecture_Report.pdf) · [Project Flow (PDF)](docs/RETAILX_Project_Flow_Updated.pdf)
 
 **[WP4 SQL analytics and tuning](docs/wp4/README.md)** · **[WP5 Python and Spark checks](docs/wp5/README.md)**
 
