@@ -81,7 +81,6 @@ def install(db, oracle, wp2=False):
         "raw/01_tables.sql",
         "staging/02_tables.sql",
         "rejects/03_outcomes.sql",
-        *([] if wp2 else ["warehouse/dimensions/05_dimensions.sql"]),
     ):
         for stmt in statements(path):
             cur.execute(stmt)
@@ -101,12 +100,29 @@ def install(db, oracle, wp2=False):
     if wp2:
         db.commit()
         return
+    install_warehouse(db, oracle)
+
+
+def install_warehouse(db, oracle):
+    cur = db.cursor()
+    for statement in statements("warehouse/dimensions/05_dimensions.sql"):
+        cur.execute(statement)
     dates = [dt.date(2026, 10, d) for d in range(1, 32)]
     cur.executemany(
         "INSERT INTO dim_date VALUES " + ("(:1,:2,:3)" if oracle else "(?,?,?)"),
         [(d if oracle else d.isoformat(), "2026-10", "2026-Q4") for d in dates],
     )
     db.commit()
+
+
+def load_warehouse(cur, batch):
+    for path in (
+        "warehouse/scd2/06_products.sql",
+        "warehouse/facts/07_facts.sql",
+        "warehouse/activity/08_activity.sql",
+    ):
+        for stmt in statements(path):
+            cur.execute(stmt, dict(batch=batch))
 
 
 def run(folder, work, batch, events="arrow", oracle=False, init=False, wp2=False, connection=None):
@@ -174,13 +190,7 @@ def run(folder, work, batch, events="arrow", oracle=False, init=False, wp2=False
             (out / "wp2.json").write_text(json.dumps(result, indent=2))
             log(**result)
             return result
-        for path in (
-            "warehouse/scd2/06_products.sql",
-            "warehouse/facts/07_facts.sql",
-            "warehouse/activity/08_activity.sql",
-        ):
-            for stmt in statements(path):
-                cur.execute(stmt, dict(batch=batch))
+        load_warehouse(cur, batch)
         result = reconcile(cur, batch, out)
         for n, stmt in enumerate(statements("analytics/analytical_queries.sql"), 1):
             cur.execute(stmt)

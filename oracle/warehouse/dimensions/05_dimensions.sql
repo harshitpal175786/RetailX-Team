@@ -14,25 +14,25 @@ INSERT INTO dim_payment VALUES ('Cash');
 INSERT INTO dim_payment VALUES ('NetBanking');
 CREATE TABLE dim_product (
  product_key VARCHAR2(150) PRIMARY KEY, product_id VARCHAR2(128) NOT NULL,
- product_name VARCHAR2(300), category VARCHAR2(100), list_price NUMBER(18,2),
- supplier_id VARCHAR2(128) REFERENCES dim_supplier, valid_from DATE NOT NULL, valid_to DATE NOT NULL,
+ product_name VARCHAR2(300), category VARCHAR2(100) NOT NULL, list_price NUMBER(18,2) NOT NULL,
+ supplier_id VARCHAR2(128) NOT NULL REFERENCES dim_supplier, valid_from DATE NOT NULL, valid_to DATE NOT NULL,
  UNIQUE(product_id,valid_from), CHECK(valid_from<valid_to)
 );
 CREATE TABLE fact_sales (
  transaction_id VARCHAR2(128) PRIMARY KEY, batch_id VARCHAR2(64), file_id VARCHAR2(64), row_no INTEGER,
- sold_at DATE, date_key DATE REFERENCES dim_date, customer_key VARCHAR2(128) REFERENCES dim_customer,
- store_id VARCHAR2(128) REFERENCES dim_store, product_key VARCHAR2(150) REFERENCES dim_product,
- qty NUMBER, unit_price NUMBER(18,2), discount_rate NUMBER, gross_amount NUMBER(18,2), net_amount NUMBER(18,2),
- channel VARCHAR2(40) REFERENCES dim_channel, payment VARCHAR2(40) REFERENCES dim_payment
+ sold_at DATE, date_key DATE NOT NULL REFERENCES dim_date, customer_key VARCHAR2(128) NOT NULL REFERENCES dim_customer,
+ store_id VARCHAR2(128) NOT NULL REFERENCES dim_store, product_key VARCHAR2(150) NOT NULL REFERENCES dim_product,
+ qty NUMBER, unit_price NUMBER(18,2), discount_rate NUMBER, gross_amount NUMBER(18,2), net_amount NUMBER(18,2) NOT NULL,
+ channel VARCHAR2(40) NOT NULL REFERENCES dim_channel, payment VARCHAR2(40) NOT NULL REFERENCES dim_payment
 );
 CREATE TABLE fact_inventory (
  movement_id VARCHAR2(128) PRIMARY KEY, batch_id VARCHAR2(64),file_id VARCHAR2(64),row_no INTEGER,
- date_key DATE REFERENCES dim_date,store_id VARCHAR2(128) REFERENCES dim_store,
- product_key VARCHAR2(150) REFERENCES dim_product,movement_type VARCHAR2(64),quantity_delta NUMBER
+ date_key DATE NOT NULL REFERENCES dim_date,store_id VARCHAR2(128) NOT NULL REFERENCES dim_store,
+ product_key VARCHAR2(150) NOT NULL REFERENCES dim_product,movement_type VARCHAR2(64),quantity_delta NUMBER
 );
 CREATE TABLE fact_activity (
  event_id VARCHAR2(128) PRIMARY KEY, batch_id VARCHAR2(64),file_id VARCHAR2(64),row_no INTEGER,
- event_ts DATE, date_key DATE REFERENCES dim_date, customer_key VARCHAR2(128) REFERENCES dim_customer,
+ event_ts DATE, date_key DATE NOT NULL REFERENCES dim_date, customer_key VARCHAR2(128) NOT NULL REFERENCES dim_customer,
  event_type VARCHAR2(64),device_type VARCHAR2(64),device_os VARCHAR2(64),campaign VARCHAR2(128),context_source VARCHAR2(128)
 );
 CREATE INDEX rx_sales_daily ON fact_sales(store_id,date_key);
