@@ -2,6 +2,10 @@
 
 Five people develop on separate computers. M1 runs the reviewed code against the shared integration environment. This repository follows the two workstreams in the supplied **RETAILX Project Flow**. It contains the project structure, interfaces, synthetic pilot and input checker. The pipeline components are still to be implemented.
 
+## Run from VS Code
+
+Open this repository as the workspace. Follow [S3 and Oracle setup](docs/vscode.md) to run the read-only connection test. VS Code runs the Python client and SQL worksheets. The Oracle server runs SQL and PL/SQL. M1 reads from the private S3 bucket and connects to Oracle independently.
+
 ## Start here
 
 1. Clone the team repository. Create a branch for your task, for example `git switch -c m3/flatten-events`.
