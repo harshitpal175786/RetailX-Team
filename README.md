@@ -6,38 +6,6 @@ An end-to-end Oracle warehouse and AWS data lake pipeline for retail CSV and JSO
 
 ![RETAILX data platform architecture](docs/RETAILX_Architecture_Diagram.png)
 
-```mermaid
-flowchart TD
-  A[Source files: retail CSV and activity JSONL] --> B[Amazon S3 raw]
-
-  subgraph OW[Oracle warehouse]
-    C[Python ingestion] --> D[Oracle PL/SQL quality]
-    D --> E[Oracle warehouse: dimensions, SCD2 and fact_sales]
-    E --> F[SQL analytics and S3 sales export]
-  end
-
-  subgraph AL[AWS data lake]
-    G[AWS Glue / PySpark activity transformation] --> H[S3 processed activity Parquet]
-    H --> I[Glue Data Catalog]
-    I --> J[Amazon Athena]
-  end
-
-  B --> C
-  B --> G
-  F -. Committed sales Parquet in S3 .-> I
-  J --> K[Step Functions and Lambda verification]
-  K --> L[CloudWatch execution logs]
-```
-
-Python ingestion lands the batch in Oracle. PL/SQL routes records into typed
-staging, rejects or duplicate quarantine. The warehouse maintains product
-history and sales facts. Glue independently flattens and classifies activity
-records. Step Functions runs the Glue job and invokes Lambda to verify Athena
-sales totals against the Oracle export manifest.
-
-The supplied workflow uses S3 exchange. A direct Glue-to-Oracle JDBC route
-requires a separately verified reachable endpoint. The current workflow
-verifies candidate data and does not automatically approve a reporting release.
 
 ## Architecture Deliverables
 
